@@ -1,0 +1,438 @@
+---
+import "../styles/global.css";
+import Sketch from "../components/Sketch.astro";
+import Icon from "../components/Icon.astro";
+
+const gh = "https://github.com/Pavangokulbr";
+const social = {
+  github: gh,
+  linkedin: "https://www.linkedin.com/in/pavangokul/",
+  instagram: "https://www.instagram.com/pavangokul/",
+  youtube: "https://www.youtube.com/@pavangokul",
+  devto: "https://dev.to/pavangokul",
+};
+const channels = [
+  { icon: "github", name: "GitHub", handle: "@Pavangokulbr", note: "Code", url: social.github, hex: "#181717" },
+  { icon: "linkedin", name: "LinkedIn", handle: "in/pavangokul", note: "Work", url: social.linkedin, hex: "#0A66C2" },
+  { icon: "instagram", name: "Instagram", handle: "@pavangokul", note: "Artwork and journal", url: social.instagram, hex: "#E4405F" },
+  { icon: "youtube", name: "YouTube", handle: "@pavangokul", note: "Videos", url: social.youtube, hex: "#FF0000" },
+  { icon: "devto", name: "dev.to", handle: "@pavangokul", note: "Articles", url: social.devto, hex: "#0A0A0A" },
+  { icon: "hashnode", name: "Hashnode", handle: "pavangokul", note: "Articles", url: "https://pavangokul.hashnode.dev", hex: "#2962FF" },
+  { icon: "medium", name: "Medium", handle: "@maygokul751", note: "Articles", url: "https://medium.com/@maygokul751", hex: "#000000" },
+  { icon: "dailydev", name: "daily.dev", handle: "@pavangokul", note: "Reading and sharing", url: "https://app.daily.dev/pavangokul", hex: "#CE3DF3" },
+];
+const values = [
+  { t: "Know yourself.", s: "know" },
+  { t: "Stay kind.", s: "kind" },
+  { t: "Stay curious.", s: "curious" },
+  { t: "Go far together.", s: "together" },
+] as const;
+const toolbox = [
+  { g: "g1", title: "Build", items: [
+    ["csharp", "C#"], ["dotnet", ".NET"], ["angular", "Angular"], ["ionic", "Ionic"], ["tailwind", "Tailwind"],
+    ["react", "React"], ["rust", "Rust"], ["tauri", "Tauri"], ["php", "PHP"], ["wordpress", "WordPress"],
+    ["astro", "Astro"], ["android", "Android"],
+  ] },
+  { g: "g3", title: "Data and ship", items: [
+    ["sqlserver", "SQL Server"], ["sqlite", "SQLite"], ["azure", "Azure"], ["azuredevops", "Azure DevOps"],
+    ["docker", "Docker"], ["git", "Git"], ["proxmox", "Proxmox"],
+  ] },
+  { g: "g4", title: "AI", items: [["claude", "Claude"], ["mcp", "MCP"], ["n8n", "n8n"], ["ollama", "Ollama"]] },
+] as const;
+const desc =
+  "Engineer. Artist. Builder. Development Lead at TTG, building open source tools: KEYPro and Atlas.";
+
+const articles = {
+  keypro: {
+    "dev.to": "https://dev.to/pavangokul/keypro-give-your-apps-a-fake-api-key-and-keep-the-real-one-in-a-vault-3d04",
+    Hashnode: "https://pavangokul.hashnode.dev/keypro-give-your-apps-a-fake-api-key-and-keep-the-real-one-in-a-vault",
+    Medium: "https://medium.com/@maygokul751/keypro-give-your-apps-a-fake-api-key-and-keep-the-real-one-in-a-vault-662680edec45",
+  },
+  atlas: {
+    "dev.to": "https://dev.to/pavangokul/atlas-let-a-coding-agent-work-on-wordpress-without-giving-it-a-blind-shell-1cdb",
+    Hashnode: "https://pavangokul.hashnode.dev/atlas-let-a-coding-agent-work-on-wordpress-without-giving-it-a-blind-shell",
+    Medium: "https://medium.com/@maygokul751/atlas-let-a-coding-agent-work-on-wordpress-without-giving-it-a-blind-shell-0e4786848176",
+  },
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pavan Gokul</title>
+    <meta name="description" content={desc} />
+    <meta name="theme-color" content="#ecebe9" />
+    <meta property="og:title" content="Pavan Gokul: Engineer. Artist. Builder." />
+    <meta property="og:description" content={desc} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <a class="skip" href="#work">Skip to the work</a>
+
+    <div class="progress" aria-hidden="true"></div>
+    <header class="wrap bar">
+      <strong>Pavan Gokul</strong>
+      <div class="right">
+        <nav aria-label="Primary">
+          <a href="/story">Story</a>
+          <a href="#values">Values</a>
+          <a href="#work">Work</a>
+          <a href="#stack">Stack</a>
+          <a href="#writing">Writing</a>
+        </nav>
+        <ul class="soc" aria-label="Profiles">
+          {channels.slice(0, 4).map((c) => (
+            <li><a href={c.url} aria-label={c.name} title={c.name}><Icon name={c.icon} /></a></li>
+          ))}
+        </ul>
+      </div>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div class="wrap">
+          <h1 aria-label="Engineer. Artist. Builder.">
+            <span class="ln" aria-hidden="true"><span>Engineer.</span></span>
+            <span class="ln" aria-hidden="true"><span>Artist.</span></span>
+            <span class="ln" aria-hidden="true"><span>Builder.</span></span>
+          </h1>
+          <span class="rule" aria-hidden="true"></span>
+          <p class="meta">
+            Pavan Gokul
+            <span>Development Lead at TTG. Building open source tools: KEYPro and Atlas.</span>
+          </p>
+          <div class="cta">
+            <a class="btn" href="#work">See the work</a>
+            <a class="btn alt" href={social.instagram}>Follow the journey</a>
+          </div>
+        </div>
+        <div class="hero-art" id="heroArt">
+          <Sketch name="hero" />
+        </div>
+      </div>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="track">
+          {[0, 1].map(() => (
+            <ul>
+              {["KEYPro", "Atlas", "SAMS", "Paisa", "Snapout", "TokenTrail", "MoodPulse"].flatMap((w) => [
+                <li>{w}</li>,
+                <li />,
+              ])}
+            </ul>
+          ))}
+        </div>
+      </div>
+
+      <section id="values" aria-labelledby="values-h">
+        <div class="wrap">
+          <div class="s-head reveal">
+            <h2 id="values-h">What I follow.</h2>
+            <p>Four lines I try to live by. They come first because everything else comes from them.</p>
+          </div>
+          <div class="vals">
+            {values.map((v, i) => (
+              <article class="val reveal">
+                <div>
+                  <h3>{v.t}</h3>
+                  {i === 3 && (
+                    <div class="jersey">
+                      <b aria-hidden="true">03</b>
+                      <p>My first jersey number in football. I am different, yet irreplaceable.</p>
+                    </div>
+                  )}
+                </div>
+                <Sketch name={v.s} />
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="about" aria-labelledby="about-h">
+        <div class="wrap">
+          <div class="s-head reveal">
+            <h2 id="about-h">Three sides, one person.</h2>
+            <p>The day job, the drawing and the building.</p>
+          </div>
+          <ul class="rows">
+            <li class="reveal">
+              <h3>Engineer</h3>
+              <p>Development Lead at TTG. .NET, Angular and Azure by day, and still hands-on.</p>
+            </li>
+            <li class="reveal">
+              <h3>Artist</h3>
+              <p>
+                I draw. The artwork and the journal live on <a href={social.instagram}>Instagram</a>, and the videos
+                are on <a href={social.youtube}>YouTube</a>.
+              </p>
+            </li>
+            <li class="reveal">
+              <h3>Builder</h3>
+              <p>AI and developer-security tools, written in the open. Two of them are open source right now.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="work" aria-labelledby="work-h">
+        <div class="wrap">
+          <div class="s-head reveal">
+            <h2 id="work-h">Built in the open.</h2>
+            <p>Both are open source, with the code, the design notes and the security model in the repo.</p>
+          </div>
+          <div class="panels">
+            <article class="panel p-blush reveal">
+              <div class="info">
+                <h3>KEYPro</h3>
+                <span class="chip">Open source · MIT · Alpha</span>
+                <p class="lede">
+                  Your apps hold a fake API key that looks real. The real key stays in an encrypted local vault.
+                  KEYPro checks the fake one, swaps in the real one, forwards the request and logs it. Revoke the
+                  fake key and that app loses access at once.
+                </p>
+                <dl>
+                  <div><dt>Core</dt><dd>Rust, AES-256-GCM envelope-encrypted vault, OS keychain master key</dd></div>
+                  <div><dt>App</dt><dd>Tauri and React tray app for Windows</dd></div>
+                  <div><dt>Providers</dt><dd>OpenAI, Anthropic, OpenRouter, Gemini</dd></div>
+                </dl>
+                <div class="links">
+                  <a class="btn" href={`${gh}/keypro`}>Repository</a>
+                  <a class="btn alt" href={articles.keypro["dev.to"]}>Read the article</a>
+                </div>
+              </div>
+              <Sketch name="keypro" />
+            </article>
+
+            <article class="panel p-peach flip reveal">
+              <div class="info">
+                <h3>Atlas</h3>
+                <span class="chip">Open source · GPL-2.0-or-later · v0.3</span>
+                <p class="lede">
+                  A WordPress plugin that lets a coding agent work on a site without a blind shell. One MCP endpoint,
+                  and every call is gated, checked, backed up and logged. Claude Code, Cursor or Codex connect and
+                  get to work.
+                </p>
+                <dl>
+                  <div><dt>Tools</dt><dd>27, across files, code, knowledge and site, plus Gutenberg and Divi</dd></div>
+                  <div><dt>Safety</dt><dd>Off by default, domain lock, path jail, PHP check first, backup before every write, audit log</dd></div>
+                  <div><dt>Needs</dt><dd>WordPress 6.9+ and PHP 8.1+. Try it on staging first.</dd></div>
+                </dl>
+                <div class="links">
+                  <a class="btn" href={`${gh}/atlas`}>Repository</a>
+                  <a class="btn alt" href={articles.atlas["dev.to"]}>Read the article</a>
+                </div>
+              </div>
+              <Sketch name="atlas" />
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="apps" aria-labelledby="apps-h">
+        <div class="wrap">
+          <div class="s-head reveal">
+            <h2 id="apps-h">Shipped, not shared.</h2>
+            <p>Products with closed source. The descriptions are public, the code is not.</p>
+          </div>
+          <div class="bento">
+            <article class="tile t-sams reveal">
+              <span class="tag">Closed source</span>
+              <h3>SAMS</h3>
+              <p>
+                Sports Academy Management System. Players, skill assessments, attendance, fees, a shop, staff timesheets
+                and a no-password parent portal in one platform.
+              </p>
+              <div class="art"><Sketch name="sams" /></div>
+            </article>
+            <article class="tile t-paisa reveal">
+              <span class="tag">Closed source</span>
+              <h3>Paisa</h3>
+              <p>A private money ledger for Android. It reads the bank alerts already on your phone and writes the ledger for you. No account, no server of its own.</p>
+              <div class="art"><Sketch name="paisa" /></div>
+            </article>
+            <article class="tile t-snap reveal">
+              <span class="tag">Closed source</span>
+              <h3>Snapout</h3>
+              <p>Counts the Reels and Shorts you watch, pauses you every few and blocks the apps you pick. A pause, not a wall. Android.</p>
+              <div class="art"><Sketch name="snapout" /></div>
+            </article>
+            <article class="tile t-note reveal">
+              <h3>The descriptions are public. The code is not.</h3>
+              <p>Everything open source lives on GitHub. These three stay private.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="stack" aria-labelledby="stack-h">
+        <div class="wrap">
+          <div class="s-head reveal">
+            <h2 id="stack-h">What I build with.</h2>
+            <p>The languages, frameworks and tools I work with, from the day job to the side projects.</p>
+          </div>
+          <div class="stack">
+            {toolbox.map((grp) => (
+              <article class={`grp ${grp.g} reveal`}>
+                <h3>{grp.title}</h3>
+                <ul class="tools">
+                  {grp.items.map(([icon, label], i) => (
+                    <li class="tool reveal" style={`--i:${i}`}>
+                      <Icon name={icon} />
+                      <span>{label}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="paper" aria-labelledby="paper-h">
+        <div class="wrap">
+          <div class="s-head reveal">
+            <h2 id="paper-h">On paper.</h2>
+            <p>Two design-stage projects from my MCA: a PRD, a clickable mockup and a written report each. Mockups and documents, not shipped software.</p>
+          </div>
+          <ul class="ruled reveal">
+            <li>
+              <a href={`${gh}/MCA/tree/main/Project01-TokenTrail`}>
+                <h3>TokenTrail</h3>
+                <p>Patients track a clinic queue token on their phone after a QR scan, so they wait nearby instead of in a crowd.</p>
+                <span class="go">View ↗</span>
+              </a>
+            </li>
+            <li>
+              <a href={`${gh}/MCA/tree/main/Project02-MoodPulse-Classroom`}>
+                <h3>MoodPulse</h3>
+                <p>Students scan a desk QR and tap one emoji. Faculty see an anonymous, time-mapped engagement pattern for each lecture.</p>
+                <span class="go">View ↗</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="writing" aria-labelledby="writing-h">
+        <div class="wrap">
+          <div class="s-head reveal">
+            <h2 id="writing-h">In my own words.</h2>
+            <p>I write up what I build. Each article is on three sites, so read it wherever you like.</p>
+          </div>
+          <div class="writing reveal">
+            <div>
+              <h3>KEYPro</h3>
+              <ul>
+                {Object.entries(articles.keypro).map(([site, url]) => (
+                  <li><a href={url}><span>A fake API key, a real vault</span><span>{site} ↗</span></a></li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3>Atlas</h3>
+              <ul>
+                {Object.entries(articles.atlas).map(([site, url]) => (
+                  <li><a href={url}><span>WordPress without a blind shell</span><span>{site} ↗</span></a></li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="find" class="find" aria-labelledby="find-h">
+        <div class="wrap">
+          <div class="head reveal">
+            <h2 id="find-h">Say hello.</h2>
+            <p>Every place I am active, in one grid. Code on GitHub, work on LinkedIn, drawings and journal on Instagram, writing on three sites.</p>
+          </div>
+          <ul class="chans">
+            {channels.map((c, i) => (
+              <li class="reveal" style={`--i:${i}`}>
+                <a class="ch" href={c.url} style={`--brand:${c.hex}`}>
+                  <span class="top"><Icon name={c.icon} /><span class="go" aria-hidden="true">↗</span></span>
+                  <span><b>{c.name}</b><small>{c.handle} · {c.note}</small></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div class="fine">
+            <span>Engineer. Artist. Builder.</span>
+            <span>© Pavan Gokul</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script is:inline>
+      (function () {
+        var reduce = false; /* motion is always on by owner decision */
+        var art = document.getElementById("heroArt");
+        setTimeout(function () { art && art.classList.add("go"); }, 350);
+
+        var els = document.querySelectorAll(".reveal");
+        if (!("IntersectionObserver" in window)) {
+          els.forEach(function (e) { e.classList.add("in"); });
+        } else {
+          var io = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (en) {
+                if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+              });
+            },
+            { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+          );
+          els.forEach(function (e) { io.observe(e); });
+        }
+
+        /* pointer parallax for the hero sketches: bounded, one rAF, off for reduced motion */
+        if (reduce || !art) return;
+        var parts = Array.prototype.map.call(art.querySelectorAll(".part"), function (p) {
+          return { el: p, d: parseFloat(p.getAttribute("data-depth") || "1") };
+        });
+        var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+        /* eased follow: one rAF loop that sleeps once the sketches settle */
+        function paint() {
+          cx += (tx - cx) * 0.08;
+          cy += (ty - cy) * 0.08;
+          parts.forEach(function (p) {
+            p.el.style.translate = (cx * p.d * 14).toFixed(2) + "px " + (cy * p.d * 10).toFixed(2) + "px";
+          });
+          raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.0005 ? requestAnimationFrame(paint) : 0;
+        }
+        setTimeout(function () {
+          parts.forEach(function (p) { p.el.style.transition = "opacity 0.4s, scale 0.6s"; });
+        }, 1800);
+        window.addEventListener("pointermove", function (e) {
+          tx = e.clientX / window.innerWidth - 0.5;
+          ty = e.clientY / window.innerHeight - 0.5;
+          if (!raf) raf = requestAnimationFrame(paint);
+        }, { passive: true });
+
+        /* magnetic pills: fine pointers only, writes two custom properties per frame */
+        if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+          document.querySelectorAll(".btn, .ch").forEach(function (b) {
+            var f = 0, bx = 0, by = 0;
+            function apply() { f = 0; b.style.setProperty("--mx", bx + "px"); b.style.setProperty("--my", by + "px"); }
+            b.addEventListener("pointermove", function (e) {
+              var r = b.getBoundingClientRect();
+              bx = ((e.clientX - r.left - r.width / 2) * 0.22).toFixed(1);
+              by = ((e.clientY - r.top - r.height / 2) * 0.32).toFixed(1);
+              if (!f) f = requestAnimationFrame(apply);
+            });
+            b.addEventListener("pointerleave", function () {
+              bx = 0; by = 0;
+              if (!f) f = requestAnimationFrame(apply);
+            });
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

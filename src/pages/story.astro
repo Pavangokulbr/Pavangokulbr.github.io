@@ -1,0 +1,126 @@
+---
+import "../styles/global.css";
+
+const desc = "Pavan Gokul's story, told as a short anime.";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My story · Pavan Gokul</title>
+    <meta name="description" content={desc} />
+    <meta name="theme-color" content="#0b0b0b" />
+    <meta property="og:title" content="My story · Pavan Gokul" />
+    <meta property="og:description" content={desc} />
+    <meta property="og:image" content="/story/journey-poster.jpg" />
+    <meta property="og:type" content="video.other" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>document.documentElement.classList.add("js");</script>
+  </head>
+  <body class="story-page anime">
+    <main class="anime-stage">
+      <video
+        id="film"
+        src="/story/journey.mp4"
+        poster="/story/journey-poster.jpg"
+        autoplay
+        muted
+        playsinline
+        preload="auto"
+        aria-label="Animated journey: a boy with a football flies through a pitch, music, code and a staircase of light to a stadium crowned in gold."
+      ></video>
+      <div class="anime-shade" aria-hidden="true"></div>
+      <a class="anime-back" href="/">&larr; Back</a>
+      <div class="anime-cap" aria-live="polite">
+        <p class="cap on" data-at="0">One boy. One worn football.<br /><span>The whole world was a field.</span></p>
+        <p class="cap" data-at="2.4">The pitch became home.<br /><span>Then came songs, drawings, and the quiet.</span></p>
+        <p class="cap" data-at="4.4">Then a screen lit up.<br /><span>Code opened a brand new world.</span></p>
+        <p class="cap" data-at="6">Try. Fall. Try again.<br /><span>Most doors closed. A few stayed lit.</span></p>
+        <p class="cap" data-at="7.4">Every step led here.<br /><span>The climb to TTG.</span></p>
+        <p class="cap" data-at="9.9">One day: EFC.<br /><span>My own club. Emperor&rsquo;s Football Club.</span></p>
+      </div>
+      <button class="anime-next" id="next" type="button" hidden>What&rsquo;s next? <b aria-hidden="true">&rarr;</b></button>
+      <div class="anime-pips" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <button class="anime-replay" id="replay" type="button" hidden>Replay</button>
+    </main>
+
+    <style is:global>
+      body.anime { margin: 0; background: #0b0b0b; }
+      .anime-stage { position: fixed; inset: 0; display: grid; place-items: center; background: #0b0b0b; }
+      .anime-stage video { width: 100%; height: 100%; object-fit: cover; }
+      .anime-back, .anime-replay {
+        position: absolute; font: 700 14px/1 Archivo, system-ui, sans-serif; color: #f7f6f4;
+        background: rgb(11 11 11 / 0.55); border: 1px solid rgb(247 246 244 / 0.4);
+        border-radius: 999px; padding: 12px 18px; text-decoration: none; cursor: pointer;
+        backdrop-filter: blur(6px);
+      }
+      .anime-back { top: 20px; left: 20px; }
+      .anime-replay { bottom: 28px; left: 50%; translate: -50% 0; }
+      .anime-replay[hidden] { display: none; }
+      .anime-shade { position: absolute; inset: auto 0 0 0; height: 55%; pointer-events: none;
+        background: linear-gradient(to top, rgb(11 11 11 / 0.78), rgb(11 11 11 / 0)); }
+      .anime-cap { position: absolute; left: clamp(20px, 5vw, 72px); bottom: clamp(56px, 11vh, 120px);
+        right: 20px; display: grid; }
+      .anime-cap .cap { grid-area: 1 / 1; margin: 0; max-width: 16ch; color: #f7f6f4;
+        font: 800 clamp(34px, 6.2vw, 92px)/0.98 Archivo, system-ui, sans-serif; letter-spacing: -0.035em;
+        opacity: 0; translate: 0 24px; transition: opacity .6s ease, translate .6s ease; }
+      .anime-cap .cap.on { opacity: 1; translate: 0 0; }
+      .anime-cap .cap span { display: inline-block; margin-top: .12em; color: #f2d9b6;
+        font-size: .42em; letter-spacing: -0.015em; line-height: 1.15; max-width: 30ch; }
+      .anime-cap .cap:has(span) { max-width: 30ch; }
+      .anime-next { position: absolute; right: clamp(20px, 5vw, 72px); bottom: clamp(56px, 11vh, 120px);
+        font: 800 clamp(16px, 1.6vw, 22px)/1 Archivo, system-ui, sans-serif; color: #0b0b0b;
+        background: #f7f6f4; border: 0; border-radius: 999px; padding: 18px 28px; cursor: pointer;
+        animation: nextIn .6s ease both, nextPulse 2.2s ease-in-out .8s infinite; }
+      .anime-next[hidden] { display: none; }
+      .anime-next b { display: inline-block; margin-left: .35em; transition: translate .25s ease; }
+      .anime-next:hover b { translate: 6px 0; }
+      @keyframes nextIn { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
+      @keyframes nextPulse { 50% { scale: 1.05; } }
+      .anime-pips { position: absolute; left: clamp(20px, 5vw, 72px); right: clamp(20px, 5vw, 72px);
+        bottom: clamp(24px, 5vh, 44px); display: flex; gap: 6px; }
+      .anime-pips i { flex: 1; height: 3px; border-radius: 3px; background: rgb(247 246 244 / 0.3);
+        overflow: hidden; position: relative; }
+      .anime-pips i::after { content: ""; position: absolute; inset: 0; background: #f7f6f4;
+        transform: scaleX(var(--p, 0)); transform-origin: left; }
+      .anime-replay { bottom: clamp(56px, 11vh, 120px); left: auto; right: clamp(20px, 5vw, 72px); translate: 0; }
+    </style>
+
+    <script is:inline>
+      var v = document.getElementById("film");
+      var b = document.getElementById("replay");
+      var caps = [].slice.call(document.querySelectorAll(".cap"));
+      var pips = [].slice.call(document.querySelectorAll(".anime-pips i"));
+      var starts = caps.map(function (c) { return parseFloat(c.dataset.at); });
+      function sync() {
+        var t = v.currentTime, d = v.duration || 12.25, k = 0;
+        for (var i = 0; i < starts.length; i++) if (t >= starts[i]) k = i;
+        caps.forEach(function (c, i) { c.classList.toggle("on", i === k); });
+        pips.forEach(function (p, i) {
+          var a = starts[i], z = i + 1 < starts.length ? starts[i + 1] : d;
+          p.style.setProperty("--p", Math.max(0, Math.min(1, (t - a) / (z - a))));
+        });
+      }
+      var nx = document.getElementById("next");
+      var PAUSE_AT = 8.4, unlocked = false;
+      v.addEventListener("timeupdate", function () {
+        if (!unlocked && v.currentTime >= PAUSE_AT) {
+          v.pause(); v.currentTime = PAUSE_AT; nx.hidden = false;
+        }
+        sync();
+      });
+      v.addEventListener("seeked", sync);
+      v.addEventListener("ended", function () { b.hidden = false; sync(); });
+      nx.addEventListener("click", function () { unlocked = true; nx.hidden = true; v.play(); });
+      b.addEventListener("click", function () {
+        b.hidden = true; nx.hidden = true; unlocked = false; v.currentTime = 0; v.play();
+      });
+      v.play().catch(function () { b.textContent = "Play"; b.hidden = false; });
+    </script>
+  </body>
+</html>

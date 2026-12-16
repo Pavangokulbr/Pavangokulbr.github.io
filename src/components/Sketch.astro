@@ -1,0 +1,284 @@
+---
+// Authored wireframe sketches. Line art, pastel fills, one stroke weight.
+// They illustrate each product's mechanism; they are drawings, not screenshots.
+interface Props {
+  name: "hero" | "keypro" | "atlas" | "sams" | "paisa" | "snapout" | "know" | "kind" | "curious" | "together" | "pitch" | "code";
+  label?: string;
+}
+const { name, label } = Astro.props;
+---
+
+{name === "hero" && (
+  <svg class="sk" viewBox="0 0 760 640" role="img" aria-label={label ?? "Sketches of app and web screens"}>
+    <g class="part" data-depth="0.5">
+      <rect class="k f-paper" x="-60" y="400" width="190" height="260" rx="22" pathLength="1" />
+      <rect class="k f-blush" x="-30" y="430" width="100" height="90" rx="12" />
+      <rect class="k f-paper" x="84" y="430" width="30" height="30" rx="8" />
+      <path class="k" d="M-30 546h140M-30 566h120M-30 586h140" />
+    </g>
+    <g class="part" data-depth="1">
+      <rect class="k f-paper" x="400" y="30" width="350" height="350" rx="20" pathLength="1" />
+      <circle class="k" cx="424" cy="55" r="5" /><circle class="k" cx="442" cy="55" r="5" /><circle class="k" cx="460" cy="55" r="5" />
+      <rect class="k f-blush" x="420" y="84" width="310" height="138" rx="12" />
+      <path class="k" d="M420 84l310 138M470 190l16-16 16 16" />
+      <rect class="k f-paper" x="420" y="240" width="310" height="64" rx="12" />
+      <circle class="k f-sage" cx="454" cy="272" r="18" />
+      <path class="k" d="M496 272h150" /><circle class="k f-paper" cx="590" cy="272" r="9" />
+      <rect class="k f-blush" x="420" y="318" width="310" height="42" rx="12" />
+    </g>
+    <g class="part" data-depth="1.6">
+      <rect class="k-heavy f-paper" x="170" y="190" width="180" height="390" rx="34" pathLength="1" />
+      <rect class="f-ink" x="226" y="204" width="68" height="16" rx="8" />
+      <path class="k" d="M194 246h40M194 262h70" />
+      <rect class="k f-blush" x="192" y="290" width="136" height="120" rx="10" />
+      <path class="k" d="M192 290l136 120" />
+      <path class="k" d="M194 438h132M194 456h96M194 474h120" />
+      <rect class="k f-blush" x="192" y="500" width="136" height="48" rx="10" />
+    </g>
+    <g class="part" data-depth="0.8">
+      <rect class="k f-paper" x="374" y="420" width="138" height="150" rx="16" pathLength="1" />
+      <circle class="k" cx="394" cy="440" r="4" /><circle class="k" cx="408" cy="440" r="4" />
+      <rect class="k f-paper" x="418" y="470" width="30" height="30" rx="6" />
+      <path class="k" d="M427 479l12 12M439 479l-12 12M392 524h104M392 540h78" />
+    </g>
+    <g class="part" data-depth="2">
+      <rect class="k f-peach" x="540" y="430" width="128" height="128" rx="26" pathLength="1" />
+      <rect class="k f-paper" x="580" y="470" width="48" height="48" rx="12" />
+      <path class="k" d="M604 478v32M588 494h32" />
+      <circle class="k" cx="604" cy="494" r="6" />
+    </g>
+    <g class="part" data-depth="1.2">
+      <rect class="k f-sage" x="690" y="410" width="110" height="170" rx="22" pathLength="1" />
+      <rect class="k f-paper" x="708" y="432" width="74" height="54" rx="10" />
+      <path class="k" d="M708 508h70M708 526h46" />
+    </g>
+  </svg>
+)}
+
+{name === "keypro" && (
+  <svg class="sk" viewBox="0 0 760 420" role="img" aria-label={label ?? "An app sends a fake key, KEYPro swaps in the real key from a vault, the provider receives it"}>
+    <g class="part" data-depth="0.6">
+      <rect class="k f-paper" x="10" y="100" width="190" height="200" rx="18" pathLength="1" />
+      <circle class="k" cx="32" cy="124" r="4" /><circle class="k" cx="46" cy="124" r="4" /><circle class="k" cx="60" cy="124" r="4" />
+      <path class="k" d="M30 160h120M30 180h90" />
+      <rect class="k f-blush" x="30" y="208" width="150" height="40" rx="20" />
+      <text class="t" x="105" y="234" text-anchor="middle">sk-proj-••••</text>
+      <text class="t-s" x="105" y="330" text-anchor="middle">your app, fake key</text>
+    </g>
+    <path class="k flow" d="M206 228h96" pathLength="1" /><path class="k" d="M292 218l12 10-12 10" />
+    <g class="part" data-depth="1.4">
+      <rect class="f-ink" x="306" y="150" width="150" height="150" rx="34" />
+      <circle cx="381" cy="214" r="18" fill="none" stroke="#ececea" stroke-width="3" />
+      <path d="M381 232v28" stroke="#ececea" stroke-width="3" stroke-linecap="round" />
+      <path d="M381 246h12" stroke="#ececea" stroke-width="3" stroke-linecap="round" />
+      <text class="t-s" x="381" y="330" text-anchor="middle">KEYPro swaps the key</text>
+    </g>
+    <path class="k" d="M381 144v-48" /><path class="k" d="M371 106l10-12 10 12" />
+    <g class="part" data-depth="1">
+      <rect class="k f-sage" x="316" y="20" width="130" height="64" rx="16" pathLength="1" />
+      <rect class="k f-paper" x="344" y="36" width="74" height="32" rx="8" />
+      <circle class="k" cx="381" cy="52" r="6" />
+      <text class="t-s" x="462" y="58" text-anchor="start">vault</text>
+    </g>
+    <path class="k flow" d="M462 228h96" pathLength="1" /><path class="k" d="M548 218l12 10-12 10" />
+    <g class="part" data-depth="0.6">
+      <rect class="k f-paper" x="566" y="100" width="184" height="200" rx="18" pathLength="1" />
+      <circle class="k" cx="588" cy="124" r="4" /><circle class="k" cx="602" cy="124" r="4" /><circle class="k" cx="616" cy="124" r="4" />
+      <path class="k" d="M586 160h116M586 180h84" />
+      <rect class="k f-peach" x="586" y="208" width="144" height="40" rx="20" />
+      <text class="t" x="658" y="233" text-anchor="middle">real key</text>
+      <text class="t-s" x="658" y="330" text-anchor="middle">the provider</text>
+    </g>
+  </svg>
+)}
+
+{name === "atlas" && (
+  <svg class="sk" viewBox="0 0 760 420" role="img" aria-label={label ?? "A coding agent talks to one gated MCP endpoint, which edits a WordPress site with backups and an audit log"}>
+    <g class="part" data-depth="0.6">
+      <rect class="k f-paper" x="10" y="40" width="230" height="220" rx="18" pathLength="1" />
+      <circle class="k" cx="32" cy="64" r="4" /><circle class="k" cx="46" cy="64" r="4" /><circle class="k" cx="60" cy="64" r="4" />
+      <path class="k" d="M32 108l12 10-12 10M58 130h60M32 162h150M32 182h110M32 202h130" />
+      <text class="t-s" x="125" y="296" text-anchor="middle">coding agent</text>
+    </g>
+    <path class="k flow" d="M246 150h84" pathLength="1" /><path class="k" d="M320 140l12 10-12 10" />
+    <g class="part" data-depth="1.4">
+      <rect class="f-ink" x="336" y="90" width="110" height="120" rx="28" />
+      <path d="M391 118l30 12v26c0 20-14 32-30 38-16-6-30-18-30-38v-26z" fill="none" stroke="#ececea" stroke-width="3" stroke-linejoin="round" />
+      <path d="M379 158l9 9 17-18" fill="none" stroke="#ececea" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <text class="t-s" x="391" y="246" text-anchor="middle">one MCP endpoint</text>
+    </g>
+    <path class="k flow" d="M452 150h84" pathLength="1" /><path class="k" d="M526 140l12 10-12 10" />
+    <g class="part" data-depth="0.9">
+      <rect class="k f-paper" x="542" y="40" width="208" height="250" rx="18" pathLength="1" />
+      <circle class="k" cx="564" cy="64" r="4" /><circle class="k" cx="578" cy="64" r="4" /><circle class="k" cx="592" cy="64" r="4" />
+      <rect class="k f-peach" x="562" y="88" width="168" height="52" rx="10" />
+      <rect class="k f-sage" x="562" y="152" width="80" height="64" rx="10" />
+      <rect class="k f-blush" x="652" y="152" width="78" height="64" rx="10" />
+      <path class="k" d="M562 236h168M562 254h110" />
+      <text class="t-s" x="646" y="326" text-anchor="middle">your WordPress site</text>
+    </g>
+    <g class="part" data-depth="1.8">
+      <rect class="k f-blush" x="256" y="296" width="270" height="40" rx="20" />
+      <text class="t" x="391" y="322" text-anchor="middle">backup before every write</text>
+      <rect class="k f-sage" x="316" y="348" width="150" height="40" rx="20" />
+      <text class="t" x="391" y="374" text-anchor="middle">audit log</text>
+    </g>
+  </svg>
+)}
+
+{name === "sams" && (
+  <svg class="sk" viewBox="0 0 520 300" role="img" aria-label={label ?? "Sketch of a management dashboard"}>
+    <rect class="k f-paper" x="10" y="10" width="500" height="280" rx="20" pathLength="1" />
+    <circle class="k" cx="34" cy="34" r="4" /><circle class="k" cx="48" cy="34" r="4" /><circle class="k" cx="62" cy="34" r="4" />
+    <path class="k" d="M10 58h500M130 58v232" />
+    <path class="k" d="M30 84h80M30 106h60M30 128h72M30 150h50" />
+    <g class="bars">
+      <rect class="k f-blush" x="160" y="170" width="34" height="90" rx="6" />
+      <rect class="k f-peach" x="208" y="130" width="34" height="130" rx="6" />
+      <rect class="k f-sage" x="256" y="150" width="34" height="110" rx="6" />
+      <rect class="k f-blush" x="304" y="100" width="34" height="160" rx="6" />
+    </g>
+    <circle class="k f-peach" cx="400" cy="110" r="26" /><circle class="k f-sage" cx="446" cy="110" r="26" />
+    <path class="k" d="M368 176h112M368 196h84M368 216h100" />
+  </svg>
+)}
+
+{name === "paisa" && (
+  <svg class="sk" viewBox="0 0 260 420" role="img" aria-label={label ?? "Sketch of a phone showing a ledger"}>
+    <rect class="k-heavy f-paper" x="30" y="10" width="200" height="400" rx="38" pathLength="1" />
+    <rect class="f-ink" x="94" y="24" width="72" height="16" rx="8" />
+    <path class="k" d="M56 70h60" />
+    <rect class="k f-sage" x="52" y="92" width="156" height="72" rx="14" />
+    <path class="k" d="M70 118h60M70 138h90" />
+    <path class="k" d="M52 200h156M52 244h156M52 288h156M52 332h156" />
+    <circle class="k f-blush" cx="70" cy="222" r="10" /><circle class="k f-peach" cx="70" cy="266" r="10" /><circle class="k f-blush" cx="70" cy="310" r="10" />
+    <path class="k" d="M92 222h70M92 266h54M92 310h80" />
+  </svg>
+)}
+
+{name === "snapout" && (
+  <svg class="sk" viewBox="0 0 260 420" role="img" aria-label={label ?? "Sketch of a phone showing a pause"}>
+    <rect class="k-heavy f-paper" x="30" y="10" width="200" height="400" rx="38" pathLength="1" />
+    <rect class="f-ink" x="94" y="24" width="72" height="16" rx="8" />
+    <circle class="k f-peach" cx="130" cy="190" r="62" />
+    <rect class="f-ink" x="108" y="164" width="16" height="52" rx="5" />
+    <rect class="f-ink" x="136" y="164" width="16" height="52" rx="5" />
+    <path class="k" d="M70 300h120M86 324h88" />
+    <rect class="k f-paper" x="84" y="350" width="92" height="30" rx="15" />
+  </svg>
+)}
+
+{name === "know" && (
+  <svg class="sk" viewBox="0 0 520 400" role="img" aria-label={label ?? "A profile card with a person, and two labels: strengths and gaps"}>
+    <g class="part" data-depth="0.8">
+      <rect class="k f-paper" x="90" y="30" width="340" height="340" rx="28" pathLength="1" />
+      <circle class="k f-blush" cx="260" cy="150" r="56" />
+      <path class="k" d="M150 350c0-62 50-98 110-98s110 36 110 98" />
+      <path class="k" d="M260 60v16M160 150h-16M376 150h-16M260 224v8" />
+    </g>
+    <g class="part" data-depth="1.8">
+      <rect class="k f-sage" x="16" y="250" width="160" height="46" rx="23" />
+      <text class="t" x="96" y="280" text-anchor="middle">strengths</text>
+    </g>
+    <g class="part" data-depth="1.3">
+      <rect class="k f-peach" x="350" y="96" width="150" height="46" rx="23" />
+      <text class="t" x="425" y="126" text-anchor="middle">the gaps</text>
+    </g>
+  </svg>
+)}
+
+{name === "kind" && (
+  <svg class="sk" viewBox="0 0 520 400" role="img" aria-label={label ?? "Two chat bubbles and a heart"}>
+    <g class="part" data-depth="0.8">
+      <rect class="k f-paper" x="30" y="40" width="310" height="112" rx="28" pathLength="1" />
+      <circle class="k f-blush" cx="82" cy="96" r="24" />
+      <path class="k" d="M128 82h176M128 110h118" />
+    </g>
+    <g class="part" data-depth="1.4">
+      <rect class="k f-peach" x="180" y="180" width="310" height="112" rx="28" pathLength="1" />
+      <path class="k" d="M222 222h176M222 250h120" />
+      <circle class="k f-paper" cx="448" cy="236" r="24" />
+    </g>
+    <g class="part" data-depth="2.2">
+      <path class="k f-blush" transform="translate(110 318) scale(0.8)" d="M0 70C-60 26-90 0-90-30c0-26 20-42 42-42 20 0 36 12 48 30 12-18 28-30 48-30 22 0 42 16 42 42 0 30-30 56-90 100z" pathLength="1" />
+    </g>
+  </svg>
+)}
+
+{name === "curious" && (
+  <svg class="sk" viewBox="0 0 520 400" role="img" aria-label={label ?? "A magnifying glass over a page, and a question mark"}>
+    <g class="part" data-depth="0.8">
+      <rect class="k f-paper" x="60" y="30" width="290" height="330" rx="24" pathLength="1" />
+      <path class="k" d="M92 80h150M92 106h210M92 132h176" />
+      <rect class="k f-blush" x="92" y="164" width="226" height="112" rx="12" />
+      <path class="k" d="M92 164l226 112M92 306h150" />
+    </g>
+    <g class="part" data-depth="1.8">
+      <path class="k-heavy" d="M386 296l76 78" />
+      <circle class="k f-sage" style="fill-opacity:0.78" cx="330" cy="240" r="76" pathLength="1" />
+    </g>
+    <g class="part" data-depth="1.2">
+      <rect class="f-ink" x="372" y="26" width="76" height="76" rx="26" />
+      <text x="410" y="84" text-anchor="middle" style="font:800 46px var(--font);fill:#ecebe9">?</text>
+      <path class="k" d="M130 18v24M118 30h24M476 150v20M466 160h20" />
+    </g>
+  </svg>
+)}
+
+{name === "pitch" && (
+  <svg class="sk" viewBox="0 0 520 400" role="img" aria-label={label ?? "A football pitch with a ball and the number 03"}>
+    <g class="part" data-depth="0.8">
+      <rect class="k f-sage" x="40" y="70" width="440" height="280" rx="24" pathLength="1" />
+      <path class="k" d="M260 70v280" />
+      <circle class="k" cx="260" cy="210" r="52" />
+      <rect class="k" x="40" y="148" width="74" height="124" />
+      <rect class="k" x="406" y="148" width="74" height="124" />
+    </g>
+    <g class="part" data-depth="1.8">
+      <circle class="k f-paper" cx="336" cy="262" r="22" />
+      <path class="f-ink" d="M336 250l10 7-4 12h-12l-4-12z" />
+    </g>
+    <g class="part" data-depth="1.3">
+      <rect class="f-ink" x="22" y="18" width="92" height="48" rx="24" />
+      <text x="68" y="51" text-anchor="middle" style="font:800 26px var(--font);fill:#ecebe9">03</text>
+    </g>
+  </svg>
+)}
+
+{name === "code" && (
+  <svg class="sk" viewBox="0 0 520 400" role="img" aria-label={label ?? "A code window showing C and C++"}>
+    <g class="part" data-depth="0.8">
+      <rect class="k f-paper" x="40" y="40" width="380" height="300" rx="22" pathLength="1" />
+      <circle class="k" cx="66" cy="68" r="5" /><circle class="k" cx="84" cy="68" r="5" /><circle class="k" cx="102" cy="68" r="5" />
+      <path class="k" d="M70 120h120M70 150h210M70 180h160M70 210h240M70 240h100" />
+    </g>
+    <g class="part" data-depth="1.8">
+      <rect class="k f-peach" x="300" y="252" width="190" height="92" rx="24" />
+      <text x="395" y="312" text-anchor="middle" style="font:800 36px var(--font);fill:#0b0b0b">C++</text>
+    </g>
+    <g class="part" data-depth="1.2">
+      <rect class="k f-sage" x="70" y="282" width="120" height="58" rx="29" />
+      <text x="130" y="322" text-anchor="middle" style="font:800 30px var(--font);fill:#0b0b0b">C</text>
+    </g>
+  </svg>
+)}
+
+{name === "together" && (
+  <svg class="sk" viewBox="0 0 520 400" role="img" aria-label={label ?? "Two people walking a trail towards a flag"}>
+    <g class="part" data-depth="0.6">
+      <path class="k f-sage" d="M0 340L110 210l84 78 118-146 208 198z" pathLength="1" />
+      <path class="k" d="M0 340h520" />
+    </g>
+    <path class="k flow" d="M40 372c90-44 130-14 190-46s70-98 170-122" pathLength="1" />
+    <g class="part" data-depth="1.8">
+      <circle class="k f-blush" cx="118" cy="268" r="15" />
+      <path class="k" d="M118 283v42M118 325l-12 28M118 325l12 28M118 298h38" />
+      <circle class="k f-peach" cx="164" cy="268" r="15" />
+      <path class="k" d="M164 283v42M164 325l-12 28M164 325l12 28M164 298h-8" />
+    </g>
+    <g class="part" data-depth="1.2">
+      <path class="k" d="M400 204V90" />
+      <path class="k f-peach" d="M400 90h74l-18 24 18 24h-74z" />
+    </g>
+  </svg>
+)}

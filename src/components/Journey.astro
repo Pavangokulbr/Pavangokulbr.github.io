@@ -1,0 +1,476 @@
+---
+// A short film, drawn in SVG. It plays by itself, once, and stops on the last scene.
+// No names, no dates. Seven scenes, a few words each.
+const STAND =
+  '<circle class="l f-blush" cx="0" cy="-112" r="22"/><path class="l" d="M0 -90V-34M0 -78L-28 -46M0 -78L28 -46M0 -34L-18 0M0 -34L18 0"/>';
+const KICK =
+  '<circle class="l f-blush" cx="-4" cy="-110" r="22"/><path class="l" d="M-4 -88L-10 -34M-6 -76L-34 -50M-6 -76L24 -56M-10 -34L-26 0M-10 -34L30 -14L46 -2"/>';
+const SCENES = [
+  { t: "It started with a ball.", s: 1.6 },
+  { t: "Football was home.", s: 1.8 },
+  { t: "Songs. Drawing. Quiet.", s: 2 },
+  { t: "Then code.", s: 2 },
+  { t: "Many tries. Some stuck.", s: 2.4 },
+  { t: "Then TTG.", s: 2.4 },
+  { t: "One day: EFC. Emperor's Football Club.", s: 2.8 },
+];
+---
+
+<section class="film" id="journey" data-scene="0" aria-label="My story, as a short animation">
+  <div class="jtop">
+    <a class="jhome" href="/">← Pavan Gokul</a>
+    <nav class="pips" aria-label="Scenes">
+      {SCENES.map((c, i) => (
+        <button type="button" data-i={i} style={`--t:${c.s}s`} aria-label={`Scene ${i + 1}: ${c.t}`}><i></i></button>
+      ))}
+    </nav>
+  </div>
+
+  <svg class="stage" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="An animated story: a kid with a ball, a football pitch, music and drawing, code, many tries, a climb to TTG, and a dream football club called EFC.">
+
+    <!-- 0. a kid and a ball -->
+    <g class="scene sc0">
+      <circle class="l f-peach pop" cx="990" cy="150" r="44" style="--d:.2" />
+      <g class="cloud"><path class="l f-paper" d="M300 130c-30 0-40 24-24 36h-24c-26 0-26 36 4 36h110c30 0 32-36 4-36h-8c8-28-30-44-52-26-4-6-10-10-10-10z" /></g>
+      <g class="cloud c2"><path class="l f-paper" d="M760 90c-20 0-28 18-16 28h-18c-18 0-18 28 4 28h86c22 0 24-28 2-28h-6c6-22-22-34-38-20-4-4-8-8-14-8z" /></g>
+      <path class="l" d="M0 500H1200" />
+      <g transform="translate(520 500) scale(1.25)"><g class="fig"><Fragment set:html={STAND} /></g></g>
+      <g class="rollball"><g class="ball0"><circle class="l f-paper" cx="650" cy="484" r="18" /><path class="f-ink" d="M650 471l10 7-4 12h-12l-4-12z" /></g></g>
+    </g>
+
+    <!-- 1. the pitch -->
+    <g class="scene sc1">
+      <path class="beam" d="M140 120L40 500H300Z" /><path class="beam" d="M1060 120L900 500H1160Z" />
+      <path class="l" d="M140 120V500M1060 120V500" /><rect class="l f-paper" x="116" y="96" width="48" height="26" rx="6" /><rect class="l f-paper" x="1036" y="96" width="48" height="26" rx="6" />
+      <rect class="f-paper" x="0" y="500" width="1200" height="100" opacity=".55" />
+      <path class="l" d="M0 500H1200M600 500V600" />
+      <g class="goal">
+        <path class="l f-paper" style="fill-opacity:.4" d="M860 500V330H1010V500" />
+        <path class="l" d="M880 330V500M900 330V500M920 330V500M940 330V500M960 330V500M980 330V500M860 360H1010M860 390H1010M860 420H1010M860 450H1010M860 480H1010" style="stroke-width:1.2" />
+      </g>
+      <g transform="translate(330 500) scale(.95)"><g class="fig"><Fragment set:html={KICK} /></g></g>
+      <g class="ballwrap"><g class="ball"><circle class="l f-paper" cx="430" cy="484" r="16" /><path class="f-ink" d="M430 472l9 6-3 10h-12l-3-10z" /></g></g>
+      <path class="l dr" pathLength="1" style="--d:.4" d="M430 478Q640 190 880 440" opacity=".35" />
+    </g>
+
+    <!-- 2. songs, drawing, quiet -->
+    <g class="scene sc2">
+      <g class="pop" style="--d:.1">
+        <rect class="l f-paper" x="215" y="110" width="250" height="290" rx="28" />
+        <path class="l" d="M245 230H435M245 250H435M245 270H435M245 290H435M245 310H435" style="stroke-width:1.4" />
+        <g class="flt" style="--d:0"><ellipse class="f-ink" cx="280" cy="300" rx="12" ry="9" /><path class="l" d="M291 300V240" /></g>
+        <g class="flt" style="--d:1"><ellipse class="f-ink" cx="340" cy="280" rx="12" ry="9" /><path class="l" d="M351 280V220" /></g>
+        <g class="flt" style="--d:2"><ellipse class="f-ink" cx="400" cy="300" rx="12" ry="9" /><path class="l" d="M411 300V240" /></g>
+      </g>
+      <g class="pop" style="--d:.5">
+        <rect class="l f-paper" x="475" y="110" width="250" height="290" rx="28" />
+        <path class="l dr" pathLength="1" style="--d:1;stroke-width:14;stroke:#bdcfca" d="M505 330Q560 230 610 300T700 220" />
+        <path class="l dr" pathLength="1" style="--d:1.5;stroke-width:14;stroke:#ead7d2" d="M505 370Q570 290 620 350T700 280" />
+        <path class="l dr" pathLength="1" style="--d:2;stroke-width:14;stroke:#f2d9b6" d="M505 270Q560 190 610 240T700 170" />
+      </g>
+      <g class="pop" style="--d:.9">
+        <rect class="l f-paper" x="735" y="110" width="250" height="290" rx="28" />
+        <circle class="ring2" cx="860" cy="270" r="70" style="--d:0" /><circle class="ring2" cx="860" cy="270" r="70" style="--d:1.5" />
+        <g transform="translate(860 370)"><g class="fig sit">
+          <circle class="l f-blush" cx="0" cy="-110" r="22" />
+          <path class="l" d="M0 -88V-44M0 -76L-36 -46L-16 -38M0 -76L36 -46L16 -38M-56 -16C-32 -36 32 -36 56 -16C32 -2 -32 -2 -56 -16Z" />
+        </g></g>
+      </g>
+    </g>
+
+    <!-- 3. code -->
+    <g class="scene sc3">
+      <text class="gl fall" x="250" y="40" style="--d:0">C</text><text class="gl fall" x="330" y="40" style="--d:.8">01</text><text class="gl fall" x="410" y="40" style="--d:1.6">C++</text><text class="gl fall" x="880" y="40" style="--d:.4">{ }</text><text class="gl fall" x="960" y="40" style="--d:1.2">10</text><text class="gl fall" x="800" y="40" style="--d:2">;</text>
+      <path class="l" d="M200 500H1000" />
+      <rect class="l f-peach" x="470" y="410" width="360" height="22" rx="8" />
+      <path class="l" d="M490 432V500M810 432V500" />
+      <path class="l f-paper" d="M560 410L548 410L560 340H740L752 410Z" />
+      <rect class="l f-paper" x="560" y="250" width="180" height="120" rx="10" />
+      <path class="l dr" pathLength="1" style="--d:.4" d="M580 280H650M580 305H700M580 330H640" />
+      <g transform="translate(450 500)"><g class="fig typing">
+        <circle class="l f-blush" cx="0" cy="-140" r="24" />
+        <path class="l" d="M0 -116V-60M0 -100L50 -66L90 -64M0 -60H70M70 -60V0" />
+      </g></g>
+      <g class="pop" style="--d:1.2"><rect class="l f-sage" x="880" y="320" width="110" height="60" rx="30" /><path class="l" d="M910 350h50M935 336v28" /></g>
+    </g>
+
+    <!-- 4. many tries -->
+    <g class="scene sc4"><g transform="translate(0 28)">
+      <g class="card gone" style="--d:.2;--r:-4deg;--o:1"><rect class="l f-paper" x="250" y="100" width="200" height="130" rx="22" /><circle class="l f-blush" cx="350" cy="165" r="34" /></g>
+      <g class="card keep" style="--d:.5;--r:3deg"><rect class="l f-paper" x="500" y="80" width="200" height="130" rx="22" /><path class="l f-peach" d="M600 118L636 182H564Z" /></g>
+      <g class="card gone" style="--d:.8;--r:-2deg;--o:-1"><rect class="l f-paper" x="750" y="100" width="200" height="130" rx="22" /><rect class="l f-sage" x="816" y="132" width="68" height="68" rx="10" /></g>
+      <g class="card keep" style="--d:1.1;--r:4deg"><rect class="l f-paper" x="270" y="270" width="200" height="130" rx="22" /><path class="l" d="M300 340q25-40 50 0t50 0" style="stroke-width:5" /></g>
+      <g class="card gone" style="--d:1.4;--r:-3deg;--o:1"><rect class="l f-paper" x="520" y="290" width="200" height="130" rx="22" /><path class="l f-blush" d="M620 322l10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3z" /></g>
+      <g class="card gone" style="--d:1.7;--r:2deg;--o:-1"><rect class="l f-paper" x="760" y="270" width="200" height="130" rx="22" /><path class="l" d="M860 308v54M833 335h54" style="stroke-width:6" /></g>
+      <g class="again"><path class="l" d="M560 480a40 40 0 1 1 40 40" style="stroke-width:5" /><path class="l" d="M586 510l16 12-18 8" style="stroke-width:5" /></g>
+    </g></g>
+
+    <!-- 5. the climb -->
+    <g class="scene sc5">
+      <path class="l" d="M180 500H1020" />
+      <rect class="l f-paper" x="270" y="440" width="170" height="60" />
+      <rect class="l f-blush" x="440" y="380" width="170" height="120" />
+      <rect class="l f-peach" x="610" y="320" width="170" height="180" />
+      <rect class="l f-paper" x="780" y="260" width="170" height="240" />
+      <g class="climb"><g transform="translate(230 500) scale(.8)"><g class="fig"><Fragment set:html={STAND} /></g></g></g>
+      <g class="pop" style="--d:4.4"><rect class="f-ink" x="610" y="170" width="120" height="56" rx="28" /><text x="670" y="208" text-anchor="middle" style="font:800 30px var(--font);fill:#ecebe9">TTG</text></g>
+      <path class="spark" d="M780 240l8 -18l8 18l18 8l-18 8l-8 18l-8 -18l-18 -8z" style="--d:4.5" />
+    </g>
+
+    <!-- 6. the dream -->
+    <g class="scene sc6 dk">
+      <path class="beam2 b1" d="M240 110L120 500H420Z" /><path class="beam2 b2" d="M960 110L780 500H1080Z" />
+      <path class="l" d="M240 110V300M960 110V300" /><rect class="l f-paper" x="214" y="86" width="52" height="28" rx="6" /><rect class="l f-paper" x="934" y="86" width="52" height="28" rx="6" />
+      <path class="l" style="fill:#1d1d24" d="M160 500V420Q600 330 1040 420V500Z" />
+      <path class="l" d="M160 440Q600 350 1040 440M160 470Q600 380 1040 470" style="stroke-width:1.5" />
+      <ellipse class="l f-sage pitch" cx="600" cy="498" rx="290" ry="34" />
+      <g class="crest">
+        <path class="l f-peach" d="M600 160L700 190V270C700 320 650 350 600 368C550 350 500 320 500 270V190Z" />
+        <path class="l f-peach" d="M552 168l16-22 16 18 16-22 16 22 16-18 16 22z" />
+        <text x="600" y="276" text-anchor="middle" style="font:800 62px var(--font);fill:#0b0b0b;letter-spacing:-.03em">EFC</text>
+        <path class="l" d="M530 306H670" />
+      </g>
+      <path class="spark" d="M470 150l8 -18l8 18l18 8l-18 8l-8 18l-8 -18l-18 -8z" style="--d:1.2" /><path class="spark" d="M740 130l6 -14l6 14l14 6l-14 6l-6 14l-6 -14l-14 -6z" style="--d:2" /><path class="spark" d="M800 300l6 -14l6 14l14 6l-14 6l-6 14l-6 -14l-14 -6z" style="--d:2.6" />
+    </g>
+  </svg>
+
+  <div class="jcap" aria-live="polite">
+    {SCENES.map((c, i) => <p class="cap" data-i={i}>{c.t}</p>)}
+  </div>
+  <button type="button" class="ctl" aria-label="Pause"><span class="ico-pause">Pause</span><span class="ico-play">Play</span><span class="ico-replay">↺ Replay</span></button>
+</section>
+
+<style is:global>
+  .film {
+    --bg: var(--ground);
+    --line: #0b0b0b;
+    --fg: #0b0b0b;
+    --cap-h: clamp(7.5rem, 26svh, 13rem);
+    position: relative;
+    height: 100svh;
+    min-height: 34rem;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--fg);
+    transition: background 0.9s var(--ease), color 0.9s var(--ease);
+  }
+  .film[data-scene="1"] { --bg: var(--sage); }
+  .film[data-scene="2"] { --bg: var(--blush); }
+  .film[data-scene="3"] { --bg: var(--ground); }
+  .film[data-scene="4"] { --bg: var(--peach); }
+  .film[data-scene="5"] { --bg: var(--sage); }
+  .film[data-scene="6"] { --bg: #101014; --fg: #ecebe9; --line: #ecebe9; }
+
+  .jtop {
+    position: absolute;
+    inset: 0 0 auto 0;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem var(--pad);
+  }
+  .jhome {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+    font-size: 1.15rem;
+  }
+  .pips {
+    display: flex;
+    gap: 0.4rem;
+  }
+  .pips button {
+    color: inherit;
+    position: relative;
+    width: 2rem;
+    height: 1rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .pips button::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 3px;
+    margin-top: -1.5px;
+    border-radius: 3px;
+    background: currentColor;
+    opacity: 0.25;
+  }
+  .pips button i {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 3px;
+    margin-top: -1.5px;
+    border-radius: 3px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .pips button.done i {
+    transform: scaleX(1);
+  }
+  .pips button.on i {
+    animation: pipfill var(--t) linear forwards;
+  }
+  .film.paused .pips button.on i,
+  .film.paused * {
+    animation-play-state: paused !important;
+  }
+  @keyframes pipfill { to { transform: scaleX(1); } }
+
+  .stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: calc(100% - var(--cap-h));
+    display: block;
+  }
+  .stage .l {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    transition: stroke 0.9s;
+  }
+  .stage .f-blush { fill: var(--blush); }
+  .stage .f-peach { fill: var(--peach); }
+  .stage .f-sage { fill: var(--sage); }
+  .stage .f-paper { fill: var(--paper); }
+  .stage .f-ink { fill: #0b0b0b; stroke: none; }
+  .stage .gl {
+    font: 800 38px var(--font);
+    fill: #0b0b0b;
+    opacity: 0;
+  }
+  .stage .beam { fill: var(--peach); opacity: 0.35; }
+  .stage .beam2 { fill: #f2d9b6; opacity: 0; }
+  .stage .spark { fill: #f2d9b6; opacity: 0; }
+  .stage .pitch { stroke: #ecebe9; }
+  .stage .ring2 {
+    fill: none;
+    stroke: #bdcfca;
+    stroke-width: 2.5;
+    vector-effect: non-scaling-stroke;
+    opacity: 0;
+  }
+
+  .scene {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s, visibility 0s 0.35s;
+  }
+  .scene.on {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.35s;
+  }
+  .js .scene .pop,
+  .js .scene .card,
+  .js .scene .crest {
+    opacity: 0;
+  }
+  html:not(.js) .scene.sc0 { opacity: 1; visibility: visible; }
+
+  .pop, .card, .crest, .ball, .ball0, .fig, .climb, .again, .goal, .spark, .cloud {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .scene.on .pop { animation: pop 0.8s var(--ease) both; animation-delay: calc(var(--d, 0) * 1s); }
+  .scene .dr { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .scene.on .dr { animation: drw 1.4s var(--ease) both; animation-delay: calc(var(--d, 0) * 1s); }
+  .scene.on .fig { animation: bob 1.3s ease-in-out infinite; }
+  .scene.on .typing { animation: bob 0.35s ease-in-out infinite; }
+  .scene.on .cloud { animation: drift 14s linear infinite alternate; }
+  .scene.on .cloud.c2 { animation-duration: 18s; animation-direction: alternate-reverse; }
+  .scene.on .ball0 { animation: roll 2.4s ease-in-out infinite alternate; }
+  .scene.on .ball { animation: kick 2.8s cubic-bezier(0.3, 0.6, 0.4, 1) 0.4s infinite; }
+  .scene.on .goal { animation: net 2.8s ease-out 0.4s infinite; }
+  .scene .flt { opacity: 0; }
+  .scene.on .flt { animation: flt 3.6s linear infinite; animation-delay: calc(var(--d, 0) * 1s); }
+  .scene.on .ring2 { animation: ring 3.2s ease-out infinite; animation-delay: calc(var(--d, 0) * 1s); }
+  .scene.on .sit { animation: breathe2 4s ease-in-out infinite; }
+  .scene.on .fall { animation: fall 3.2s linear infinite; animation-delay: calc(var(--d, 0) * 1s); }
+  .scene.on .card { animation: drop 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) both; animation-delay: calc(var(--d, 0) * 1s); }
+  .scene.on .card.gone { animation: drop 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) both, away 1.1s cubic-bezier(0.6, 0, 1, 0.6) 3.6s forwards; animation-delay: calc(var(--d, 0) * 1s), calc(3.6s + var(--d, 0) * 0.5s); }
+  .scene.on .card.keep { animation: drop 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) both, stick 0.9s var(--ease) 4.6s forwards; animation-delay: calc(var(--d, 0) * 1s), 4.6s; }
+  .scene.on .again { animation: spin 2.4s linear infinite; }
+  .scene.on .climb { animation: climb 5s cubic-bezier(0.45, 0, 0.3, 1) 0.4s both; }
+  .scene.on .climb .fig { animation: bob 0.45s ease-in-out infinite; }
+  .scene.on .spark { animation: spark 1.8s ease-in-out infinite; animation-delay: calc(var(--d, 0) * 1s); }
+  .scene.on .beam2.b1 { animation: lights 1.4s steps(1) 0.2s both, glow 3s ease-in-out 1.8s infinite; }
+  .scene.on .beam2.b2 { animation: lights 1.4s steps(1) 0.8s both, glow 3s ease-in-out 2.4s infinite; }
+  .scene.on .crest { animation: crest 1.4s cubic-bezier(0.3, 1.5, 0.5, 1) 1s both, glow2 3s ease-in-out 2.6s infinite; }
+
+  @keyframes pop { from { opacity: 0; transform: scale(0.2) translateY(20px); } to { opacity: 1; transform: none; } }
+  @keyframes drw { to { stroke-dashoffset: 0; } }
+  @keyframes bob { 50% { transform: translateY(-6px); } }
+  @keyframes drift { from { transform: translateX(-60px); } to { transform: translateX(80px); } }
+  @keyframes roll { from { transform: translateX(-20px) rotate(0); } to { transform: translateX(90px) rotate(260deg); } }
+  @keyframes kick {
+    0% { transform: translate(0, 0) rotate(0); }
+    55% { transform: translate(230px, -220px) rotate(380deg); }
+    80% { transform: translate(450px, -40px) rotate(700deg); }
+    100% { transform: translate(450px, -40px) rotate(720deg); }
+  }
+  @keyframes net { 0%, 78% { transform: scale(1); } 84% { transform: scale(1.05, 0.98); } 100% { transform: scale(1); } }
+  @keyframes flt { 0% { opacity: 0; transform: translateY(20px); } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(-110px); } }
+  @keyframes ring { 0% { opacity: 0.9; transform: scale(0.5); } 100% { opacity: 0; transform: scale(1.5); } }
+  @keyframes breathe2 { 50% { transform: translateY(-8px) scale(1.02); } }
+  @keyframes fall { 0% { opacity: 0; transform: translateY(0); } 10% { opacity: 0.9; } 90% { opacity: 0.9; } 100% { opacity: 0; transform: translateY(470px); } }
+  @keyframes drop { from { opacity: 0; transform: translateY(-420px) rotate(calc(var(--r) * -4)); } to { opacity: 1; transform: rotate(var(--r)); } }
+  @keyframes away { to { opacity: 0; transform: translate(calc(var(--o) * 260px), 640px) rotate(calc(var(--o) * 40deg)); } }
+  @keyframes stick { 50% { transform: rotate(var(--r)) scale(1.08); } 100% { opacity: 1; transform: rotate(0) scale(1.04); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes climb {
+    0% { transform: translate(0, 0); }
+    22% { transform: translate(120px, -60px); }
+    44% { transform: translate(290px, -120px); }
+    66% { transform: translate(460px, -180px); }
+    88%, 100% { transform: translate(630px, -240px); }
+  }
+  @keyframes spark { 0%, 100% { opacity: 0; transform: scale(0.3) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+  @keyframes lights { from { opacity: 0; } to { opacity: 0.28; } }
+  @keyframes glow { 50% { opacity: 0.16; } }
+  @keyframes crest { from { opacity: 0; transform: scale(0.1) translateY(60px); } to { opacity: 1; transform: none; } }
+  @keyframes glow2 { 50% { transform: scale(1.04); } }
+
+  .jcap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--cap-h);
+    padding-inline: var(--pad);
+  }
+  .cap {
+    position: absolute;
+    left: var(--pad);
+    right: var(--pad);
+    bottom: clamp(1.4rem, 5svh, 3rem);
+    max-width: 22ch;
+    margin: 0;
+    font-size: clamp(2rem, 0.9rem + 4.2vw, 5.2rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    text-wrap: balance;
+    opacity: 0;
+    transform: translateY(1.6rem);
+    transition: opacity 0.3s, transform 0.45s var(--ease);
+    pointer-events: none;
+  }
+  .cap.on {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.12s;
+  }
+  .ctl {
+    position: absolute;
+    right: var(--pad);
+    bottom: clamp(1.4rem, 5svh, 3rem);
+    z-index: 3;
+    font: 700 var(--step--1) var(--font);
+    color: inherit;
+    background: transparent;
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
+    padding: 0.55rem 1.1rem;
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s;
+  }
+  .ctl:hover { background: var(--fg); color: var(--bg); }
+  .ctl .ico-play, .ctl .ico-replay { display: none; }
+  .film.paused .ctl .ico-pause { display: none; }
+  .film.paused .ctl .ico-play { display: inline; }
+  .film.end .ctl .ico-pause, .film.end .ctl .ico-play { display: none; }
+  .film.end .ctl .ico-replay { display: inline; }
+
+  @media (max-width: 40rem) {
+    .cap { max-width: none; right: 7.5rem; }
+    .pips button { width: 1.3rem; }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var film = document.getElementById("journey");
+    if (!film) return;
+    var scenes = [].slice.call(film.querySelectorAll(".scene"));
+    var caps = [].slice.call(film.querySelectorAll(".cap"));
+    var pips = [].slice.call(film.querySelectorAll(".pips button"));
+    var ctl = film.querySelector(".ctl");
+    var dur = pips.map(function (b) { return parseFloat(b.style.getPropertyValue("--t")) * 1000; });
+    var N = scenes.length, cur = -1, timer = 0, startedAt = 0, remaining = 0, paused = false;
+
+    function show(k) {
+      cur = k;
+      film.setAttribute("data-scene", k);
+      film.classList.remove("end");
+      scenes.forEach(function (s, i) { s.classList.remove("on"); });
+      caps.forEach(function (c, i) { c.classList.toggle("on", i === k); });
+      pips.forEach(function (b, i) { b.classList.remove("on"); b.classList.toggle("done", i < k); });
+      void film.offsetWidth; /* restart the animations */
+      scenes[k].classList.add("on");
+      pips[k].classList.add("on");
+      void film.offsetWidth;
+      speedUp();
+      schedule(dur[k]);
+    }
+    /* the whole film runs at 3x: the drawings were timed for a slow pass */
+    var SPEED = 3;
+    function speedUp() {
+      film.getAnimations({ subtree: true }).forEach(function (a) {
+        var t = a.effect && a.effect.target;
+        if (t && !(t.closest && t.closest(".pips"))) a.playbackRate = SPEED;
+      });
+    }
+    function schedule(ms) {
+      clearTimeout(timer);
+      startedAt = Date.now();
+      remaining = ms;
+      if (!paused) timer = setTimeout(next, ms);
+    }
+    function next() {
+      if (cur < N - 1) show(cur + 1);
+      else { film.classList.add("end"); pips[cur].classList.add("done"); }
+    }
+    function setPaused(p) {
+      if (p === paused) return;
+      paused = p;
+      film.classList.toggle("paused", p);
+      if (p) { clearTimeout(timer); remaining -= Date.now() - startedAt; }
+      else { startedAt = Date.now(); timer = setTimeout(next, Math.max(0, remaining)); }
+    }
+    ctl.addEventListener("click", function () {
+      if (film.classList.contains("end")) { paused = false; film.classList.remove("paused"); show(0); }
+      else setPaused(!paused);
+    });
+    pips.forEach(function (b) {
+      b.addEventListener("click", function () { paused = false; film.classList.remove("paused"); show(+b.getAttribute("data-i")); });
+    });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) setPaused(true); });
+
+    var q = /[?&]scene=(\d)/.exec(location.search);
+    if (q) {
+      /* preview one scene, frozen on it */
+      paused = true;
+      show(+q[1]);
+      clearTimeout(timer);
+    } else {
+      show(0);
+    }
+  })();
+</script>
